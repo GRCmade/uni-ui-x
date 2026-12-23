@@ -21,33 +21,33 @@ const UIX_UNIAPP_MODULES = "/Users/gaoruicheng/Documents/HBuilderProjects/uni-ui
 
 // 递归创建目录
 const mkdirSyncRecursive = (dir) => {
-  if (fs.existsSync(dir)) {
-    return;
-  }
-  mkdirSyncRecursive(path.dirname(dir));
-  fs.mkdirSync(dir);
+	if (fs.existsSync(dir)) {
+		return;
+	}
+	mkdirSyncRecursive(path.dirname(dir));
+	fs.mkdirSync(dir);
 };
 
 // 递归查找并复制文件
 const copyFilesRecursive = (sourceDir, targetDir) => {
-  const items = fs.readdirSync(sourceDir);
-  items.forEach(item => {
-    const sourcePath = path.join(sourceDir, item);
-    const targetPath = path.join(targetDir, item);
-    const stat = fs.statSync(sourcePath);
-    if (stat.isDirectory()) {
-      mkdirSyncRecursive(targetPath);
-      copyFilesRecursive(sourcePath, targetPath);
-    } else {
-      fs.copyFileSync(sourcePath, targetPath);
-      // console.log(`已将 ${sourcePath} 复制到 ${targetPath}`);
-    }
-  });
+	const items = fs.readdirSync(sourceDir);
+	items.forEach(item => {
+		const sourcePath = path.join(sourceDir, item);
+		const targetPath = path.join(targetDir, item);
+		const stat = fs.statSync(sourcePath);
+		if (stat.isDirectory()) {
+			mkdirSyncRecursive(targetPath);
+			copyFilesRecursive(sourcePath, targetPath);
+		} else {
+			fs.copyFileSync(sourcePath, targetPath);
+			// console.log(`已将 ${sourcePath} 复制到 ${targetPath}`);
+		}
+	});
 };
 
 // 删除目标目录中的内容（如果存在）
 if (fs.existsSync(UIX_UNIAPP_MODULES)) {
-  fs.rmSync(UIX_UNIAPP_MODULES, { recursive: true, force: true });
+	fs.rmSync(UIX_UNIAPP_MODULES, { recursive: true, force: true });
 }
 
 // 创建目标目录
